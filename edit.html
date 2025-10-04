@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    
+
+</head>
+<body>
+    <div class="container py-4 mx-auto " >
+        <div>
+            <h1 class="m-5 text-center"><b>Bong's friends</b></h1>
+        </div>
+        <div class="text-end me-1">
+            <a href="index.html" class="btn btn-primary">취소</a>
+        </div>
+        <hr/>
+        <div class="showBox">
+
+        </div>
+        <div class="container" id="formBox">
+
+        </div>
+        <hr/>
+        <form id="friendForm" class="needs-validation" novalidate>
+            <div class="m-5"><!--인풋 박스 넣을거--><!--이름 닉네임 전화번호 이메일 생일 주소 성별 나이 관계 특이사항 -->
+            <div class="row">
+                <!--이름박스-->
+                <div class="col-6 text-start">
+                    <label class="m-1 form-label">이름</label><br/>
+                    <input type="text"  class="form-control  py-2 mt-1" placeholder="Enter your name" id="name" required/>
+                    <div class="invalid-feedback">이름을 꼭 입력하세요</div>
+                </div>
+                <!--닉네임박스-->
+                <div class="col-6 text-start">
+                    <label class="m-1 form-label">닉네임</label><br/>
+                    <input  id="nickName"type="text"  class="form-control  py-2 mt-1" placeholder="Enter your nickname"/>
+                </div>
+            </div>
+            <!--전화번호박스-->
+            <div class="mt-4 text-start">
+                <label class ="m-1 form-label">전화번호</label><br/>
+                <input id="phoneNumber" type="text" class="form-control py-2" placeholder="전화번호" required/>
+                 <div class="invalid-feedback">전화번호를 꼭 입력하세요</div>
+            </div>
+        
+            <div class="row mt-4">
+                <!--성별박스-->
+                <div class="col-6 text-start">
+                  <label class="form-label m-1">성별</label>
+                  <select id="gender" class="form-select">
+                    <option value="">선택하세요</option>
+                    <option value="male">남자</option>
+                    <option value="female">여자</option>
+                    <option value="other">기타</option>
+                  </select>
+                </div>
+                <!--생년월일박스-->
+                <div class="col-6 text-start">
+                    <label class="form-label"> 생년월일</label>
+                    <input id="birthDate" type="date" class="form-control" required>
+                     <div class="invalid-feedback">생년월일을 꼭 입력하세요</div>
+                </div> 
+            </div>
+
+
+            <!--이메일 박스-->
+            <div class="mt-4 text-start">
+                <label class ="m-1 form-label"> e-mail 주소</label><br/>
+                <input id="email" type="email" class="form-control py-2" placeholder="e-mail" />
+            </div>
+
+            <!--거주지역 박스-->
+            <div class="mt-4 text-start">
+                <label class ="m-1 form-label"> 거주 지역</label><br/>
+                <input id="address" type="text" class="form-control py-2" placeholder="ex> OO시/군" />
+            </div>
+
+            <!--관계 박스-->
+            <div class="row">
+                <div class="col-6 text-start mt-4">
+                <label class="form-label m-1">관계</label>
+                <select id="relationship" class="form-select" required>
+                    <option value="">선택하세요</option>
+                    <option value="friend">친구</option>
+                    <option value="coibit">연인</option>
+                    <option value="familly">가족</option>
+                    <option value="jiin">지인</option>
+                </select>
+                <div class="invalid-feedback">관계를 입력하세요</div>
+            </div>
+
+            <!--MBTI-->
+            <div class="col-6 text-start mt-4">
+                <label class="form-label m-1">MBTI</label>
+                <select id="mbti" class="form-select">
+                    <option value="">선택하세요</option>
+                    <option value="ISTJ">ISTJ</option>
+                    <option value="ISFJ">ISFJ</option>
+                    <option value="INFJ">INFJ</option>
+                    <option value="INTJ">INTJ</option>
+                    <option value="ISTP">ISTP</option>
+                    <option value="ISFP">ISFP</option>
+                    <option value="INFP">INFP</option>
+                    <option value="INTP">INTP</option>
+                    <option value="ESTP">ESTP</option>
+                    <option value="ESFP">ESFP</option>
+                    <option value="ENFP">ENFP</option>
+                    <option value="ENTP">ENTP</option>
+                    <option value="ESTJ">ESTJ</option>
+                    <option value="ESFJ">ESFJ</option>
+                    <option value="ENFJ">ENFJ</option>
+                    <option value="ENTJ">ENTJ</option>
+                </select>
+            </div>
+
+            <!-- 특이사항-->
+            <div class="mt-4 text-start">
+                <label class="form-label m-1">특이사항</label>
+                <textarea id="memo" class="form-control" rows="4" placeholder="메모를 입력하세요"></textarea>
+            </div>
+            <button id ="formSubmit" type="submit" class="btn btn-primary mt-4">확인</button>
+        </form>
+    </div>
+    
+    <script>
+
+        // view창에서 시리얼 받아온 거 view해주기
+        
+
+        const params = new URLSearchParams(location.search);
+        const targetSerial = parseInt(params.get("serial"), 10);
+
+        const friendList = JSON.parse(sessionStorage.getItem("friends") || "[]");
+        const box = document.querySelector(".showBox"); 
+
+        let friend=null;
+        for(let i =0; i<friendList.length;i++){
+            if(friendList[i].serialNum===targetSerial){
+                friend=friendList[i];
+                break;
+            }
+        }
+
+        
+        if (!friend) {
+          box.innerHTML = `<div class="text-danger m-3">데이터가 없습니다.</div>`;
+        } else {
+             const row = document.createElement("div");
+             row.className = "row g-2 m-3";
+             row.innerHTML = `
+               <div class="col-12 fs-4 fw-bold mb-4">${friend.name}</div><br/></br>
+               <div class="col-6"><b>관계</b>: ${friend.relationship}</div>
+               <div class="col-6"><b>닉네임</b> : ${friend.nickName || "미입력"}</div>
+               <div class="col-6"><b>전화</b>: ${friend.phone}</div>
+               <div class="col-6"><b>생일</b>: ${friend.birthDate || "미입력"}</div>
+               <div class="col-6"><b>이메일</b>: ${friend.email||"미입력"}</div>
+               <div class="col-6"><b>성별</b>: ${friend.gender||"미입력"}</div>
+               <div class="col-6"><b>주소</b>: ${friend.address||"미입력"}</div>
+               <div class="col-6"><b>MBTI</b>: ${friend.mbti||"미입력"}</div>
+               <div class="col-12"><b>메모</b>: ${friend.memo||"미입력"}</div>
+             `;
+             box.appendChild(row);
+      }
+
+      //add 복붙해서 수정할 수 있게 하기 -> 그 시리얼 받아서 하는 거 주의할 것
+        const friendForm = document.getElementById("friendForm");
+        const name= document.getElementById("name");
+        const email = document.getElementById("email");
+        const nickName = document.getElementById("nickName");
+        const gender = document.getElementById("gender");
+        const address = document.getElementById("address");
+        const mbti = document.getElementById("mbti");
+        const birthDate = document.getElementById("birthDate");
+        const phone = document.getElementById("phoneNumber");
+        const memo = document.getElementById("memo");
+        const relationship = document.getElementById("relationship");
+        const formSubmit = document.getElementById("formSubmit");
+        let controlIndex=-1;
+
+
+        if (friend) {
+          name.value       = friend.name       || "";
+          nickName.value   = friend.nickName   || "";
+          phone.value      = friend.phone      || "";
+          birthDate.value  = friend.birthDate  || "";
+          email.value      = friend.email      || "";
+          gender.value     = friend.gender     || "";
+          address.value    = friend.address    || "";
+          relationship.value = friend.relationship || ""; 
+          mbti.value       = friend.mbti       || "";
+          memo.value       = friend.memo       || "";
+        }
+
+        friendForm.addEventListener('submit', (e)=>{
+            e.preventDefault();
+            e.stopPropagation();
+
+            if(!friendForm.checkValidity()){
+                friendForm.classList.add("was-validated");
+                return;
+
+            }
+
+            let control = false;
+            if (!confirm("게시물을 수정하시겠습니까?")) {
+                control=true;
+            
+            }
+            if(control){
+                window.location.href = "index.html";
+                return;
+            }
+        
+            
+            
+            const data = makeDataSet();
+
+            for(let i =0; i<friendList.length;i++){
+                if(targetSerial===friendList[i].serialNum){
+                    friendList[i]=data;
+                    break;
+                }
+            }
+            sessionStorage.setItem('friends', JSON.stringify(friendList));
+            window.location.assign("./index.html");
+           
+        })
+        
+        function makeDataSet(){
+            data = {
+                name: name.value,
+                gender: gender.value,
+                address: address.value,
+                mbti: mbti.value,
+                birthDate: birthDate.value,
+                phone: phone.value,
+                memo: memo.value,
+                email:email.value,
+                relationship: relationship.value,
+                nickName: nickName.value,
+                serialNum: targetSerial
+            }
+            return data;
+        }
+      
+    </script>
+        
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <div class="container py-4 mx-auto ">
+       <div>
+             <h1 class="m-5 text-center">Bong's friend</h1>
+        </div>
+        <div >
+          <div class="row d-flex justify-content-end me-1">
+            <a href="index.html" class="btn btn-primary col-2 m-1" >취소</a>
+            <button class="col-2 m-1 btn btn-primary" id="delButton" >삭제</button>
+            <button class="col-2 m-1 btn btn-primary" id="editButton">수정</button>
+          </div>
+        </div>
+        <hr/>
+      <div class="showBox">
+        
+      </div>
+    </div>
+    
+    <script>
+      const params = new URLSearchParams(location.search);
+      const targetSerial = parseInt(params.get("serial"), 10);
+        
+      const friendList = JSON.parse(sessionStorage.getItem("friends") || "[]");
+      
+      let friend = null; 
+      for(let i =0; i<friendList.length;i++){
+        if(friendList[i].serialNum===targetSerial){
+            friend=friendList[i];
+            break;
+        }
+      }
+        
+      const box = document.querySelector(".showBox"); 
+      if (!friend) {
+        box.innerHTML = `<div class="text-danger m-3">데이터가 없습니다.</div>`;
+      } else {
+        const row = document.createElement("div");
+        row.className = "row g-2 m-3";
+        row.innerHTML = `
+          <div class="col-12 fs-4 fw-bold mb-4">${friend.name}</div><br/></br>
+          <div class="col-6"><b>관계</b>: ${friend.relationship}</div>
+          <div class="col-6"><b>닉네임</b> : ${friend.nickName || "미입력"}</div>
+          <div class="col-6"><b>전화</b>: ${friend.phone}</div>
+          <div class="col-6"><b>생일</b>: ${friend.birthDate || "미입력"}</div>
+          <div class="col-6"><b>이메일</b>: ${friend.email||"미입력"}</div>
+          <div class="col-6"><b>성별</b>: ${friend.gender||"미입력"}</div>
+          <div class="col-6"><b>주소</b>: ${friend.address||"미입력"}</div>
+          <div class="col-6"><b>MBTI</b>: ${friend.mbti||"미입력"}</div>
+          <div class="col-12"><b>메모</b>: ${friend.memo||"미입력"}</div>
+        `;
+        box.appendChild(row);
+      }
+
+      const delButton = document.getElementById("delButton");
+      const editButton = document.getElementById("editButton");
+
+      delButton.addEventListener("click", (e)=>{
+
+        if (!confirm("정말로 삭제하시겠습니까?")) {
+          return; 
+        }
+        const deletedFriendList =[];
+
+        for(let i =0; i< friendList.length;i++){
+          if(friendList[i].serialNum===targetSerial)
+            continue;
+          deletedFriendList.push(friendList[i]);
+        }
+        sessionStorage.setItem("friends", JSON.stringify(deletedFriendList));
+        window.location.href = "index.html";
+
+      })
+
+      editButton.addEventListener("click", ()=>{
+         window.location.href = `edit.html?serial=${targetSerial}`;
+      })
+      
+
+    </script>
+
+</body>
+</html>
+<!--
+내일 할 거
+    1. view 완성시키기 -> view에서도 데이터 그대로 넘기고 시리얼 번호 넘겨서 뭐 삭제하던가 하자
+    2. 삭제 수정 페이지 만들기
+    3. 반응형으로 만들기
+    4. css꾸미기
+-->

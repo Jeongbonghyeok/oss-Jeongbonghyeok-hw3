@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <div class="container py-4 mx-auto text-center" >
+        <div>
+             <h1 class="m-5"><b>Bong's Friends List</b></h1>
+        </div>
+        <div class="text-end me-1">
+            <a href="add.html" class="btn btn-primary">추가</a>
+        </div>
+        <hr/>
+        <div class="row"> 
+            <div class="col-1  ms-3">이름</div>
+            <div class="col-3 ">관계</div>
+            <div class="col-3 ">전화번호</div>
+            <div class="col-4 ms-3">생년월일</div>
+        </div>
+        <hr class="m-3"/>
+        <div class="row" id="showBox">
+
+        </div>
+    </div>
+
+
+    <script>
+        
+        const ele = document.getElementsByClassName("element");
+        
+        function renderFriend(f, i) {
+            const row = document.createElement("div");
+            row.className = "row border-bottom py-2";
+            row.innerHTML = `
+            <div id="${f.serialNum}" class="element row">
+                <div class="col-2"><a href="view.html?serial=${f.serialNum}">${f.name}</a></div>
+                <div class="col-2">${f.relationship}</div>
+                <div class="col-4">${f.phone}</div>
+                <div class="col-4">${f.birthDate}</div>
+            </div>
+          `;
+            document.getElementById("showBox").appendChild(row);
+        }
+        //페이지가 로드 될 때마다 그냥 전부 새로고침 하자. 데이터에 있는 내용을 그냥 전부
+        window.onload = function() {
+            const friends = JSON.parse(sessionStorage.getItem("friends") || "[]");
+            const showBox = document.getElementById("showBox");
+            showBox.innerHTML = "";
+            friends.forEach((f, i) => renderFriend(f, i));
+        };
+
+
+    </script>
+</body>
+</html> 
+
